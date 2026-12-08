@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>mono — android roms, kernels & tiny linux</title>
+<meta name="description" content="mono — building OnomiumROM, a lean Android 11 ROM for the Redmi Note 8/8T, plus custom kernels and tiny linux things. Estonian self-taught dev." />
+<meta name="theme-color" content="#04121c" />
+<meta property="og:title" content="mono" />
+<meta property="og:description" content="android roms, kernels & tiny linux — estonia" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://monomeow.tech/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#04121c; --bg2:#071a28; --panel:#0a2030; --panel2:#0d2a3d;
+    --line:#143a52; --text:#e2f1fb; --muted:#82a9c2;
+    --accent:#5bcefa; --accent2:#0e75b6; --deep:#0b5c7a;
+    --radius:16px; --maxw:1060px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text); background:var(--bg); line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .bg-glow{position:fixed; inset:0; z-index:-1; overflow:hidden}
+  .bg-glow::before,.bg-glow::after{
+    content:""; position:absolute; width:60vw; height:60vw; border-radius:50%;
+    filter:blur(90px); opacity:.28;
+  }
+  .bg-glow::before{background:var(--accent2); top:-20vw; left:-15vw; animation:drift 22s ease-in-out infinite}
+  .bg-glow::after{background:var(--deep); bottom:-25vw; right:-20vw; animation:drift 28s ease-in-out infinite reverse}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(6vw,4vw)}}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+  header.nav{position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
+    background:rgba(4,18,28,.6); border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:62px}
+  .wordmark{font-family:'Press Start 2P',monospace; font-size:15px; color:var(--accent);
+    letter-spacing:2px; text-shadow:0 0 18px rgba(91,206,250,.45)}
+  .nav-links{display:flex; gap:22px; font-size:14px; font-weight:500}
+  .nav-links a{color:var(--muted)} .nav-links a:hover{color:var(--text)}
+  @media(max-width:560px){.nav-links{display:none}}
+  .hero{padding:92px 0 64px; text-align:center}
+  .hero h1{font-family:'Press Start 2P',monospace; font-size:clamp(38px,9vw,76px);
+    margin:0 0 26px; color:var(--accent); letter-spacing:6px; line-height:1.25;
+    text-shadow:0 0 30px rgba(91,206,250,.55), 0 6px 0 rgba(11,92,122,.5)}
+  .hero p.tag{font-size:clamp(15px,2.4vw,20px); color:var(--muted); margin:0 0 8px; letter-spacing:.5px}
+  .hero p.sub{font-size:15px; color:#6f93aa; margin:0 auto 40px; max-width:520px}
+  .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:12px;
+    font-weight:600; font-size:15px; border:1px solid var(--line); transition:.18s}
+  .btn.primary{background:linear-gradient(135deg,var(--accent2),var(--accent)); color:#03202e; border:0}
+  .btn.primary:hover{filter:brightness(1.08); text-decoration:none; transform:translateY(-1px)}
+  .btn.ghost{color:var(--text); background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{background:rgba(91,206,250,.09); text-decoration:none; border-color:var(--accent)}
+  section{padding:56px 0}
+  .kicker{font-family:'Press Start 2P',monospace; font-size:11px; color:var(--accent);
+    letter-spacing:3px; margin-bottom:26px}
+  .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px; transition:.2s; position:relative; overflow:hidden}
+  .card::after{content:""; position:absolute; inset:0 0 auto 0; height:2px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent)); opacity:.0; transition:.2s}
+  .card:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:0 14px 40px -18px rgba(91,206,250,.5)}
+  .card:hover::after{opacity:1}
+  .card .top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .card h3{margin:0; font-size:17px; color:var(--text); word-break:break-word}
+  .tag{font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:99px;
+    padding:2px 9px; white-space:nowrap}
+  .card p{margin:0 0 16px; color:var(--muted); font-size:14px}
+  .card .link{font-weight:600; font-size:14px}
+  .about p{color:var(--muted); max-width:640px; font-size:15.5px; margin:0 0 14px}
+  footer{border-top:1px solid var(--line); padding:34px 0; margin-top:30px; color:var(--muted); font-size:14px}
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .foot a{color:var(--muted)} .foot a:hover{color:var(--accent)}
+  .dot{color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/">mono</a>
+    <nav class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#about">about</a>
+      <a href="https://github.com/monoyuh" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>mono</h1>
+    <p class="tag">android roms · kernels · tiny linux</p>
+    <p class="sub">self-taught dev from estonia, building OnomiumROM for the redmi note 8t and keeping a 4&nbsp;gb phone usable.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/monoyuh" target="_blank" rel="noopener">github.com/monoyuh</a>
+      <a class="btn ghost" href="#projects">see projects</a>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="kicker">projects</div>
+    <div class="grid">
+      <div class="card">
+        <div class="top"><h3>OnomiumROM</h3><span class="tag">android 11</span></div>
+        <p>A lean LineageOS 18.1 ROM for ginkgo — no GApps, profile-based tuning, built for 4&nbsp;gb RAM.</p>
+        <a class="link" href="https://github.com/monoyuh" target="_blank" rel="noopener">source →</a>
+      </div>
+      <div class="card">
+        <div class="top"><h3>OnomiumNEXT</h3><span class="tag">kernel</span></div>
+        <p>Custom SM6125 kernel — Clang LTO, tuned governor settings, ginkgo &amp; trinket support.</p>
+        <a class="link" href="https://github.com/monoyuh/OnomiumNEXT-anykernel" target="_blank" rel="noopener">flasher →</a>
+      </div>
+      <div class="card">
+        <div class="top"><h3>ginkgo device tree</h3><span class="tag">device</span></div>
+        <p>Device &amp; vendor bring-up for the Redmi Note 8/8T on the SM6125 platform.</p>
+        <a class="link" href="https://github.com/monoyuh/android_device_xiaomi_ginkgo" target="_blank" rel="noopener">repo →</a>
+      </div>
+      <div class="card">
+        <div class="top"><h3>duskfox</h3><span class="tag">browser</span></div>
+        <p>A speed-tuned Firefox ESR fork, because defaults are slow.</p>
+        <a class="link" href="https://github.com/monoyuh/duskfox" target="_blank" rel="noopener">repo →</a>
+      </div>
+      <div class="card">
+        <div class="top"><h3>monara-linux</h3><span class="tag">distro</span></div>
+        <p>A minimal custom Linux distro — small, fast, mine.</p>
+        <a class="link" href="https://github.com/monoyuh/monara-linux" target="_blank" rel="noopener">repo →</a>
+      </div>
+      <div class="card">
+        <div class="top"><h3>onomium-bootanimation</h3><span class="tag">asset</span></div>
+        <p>Stored-PNG boot animation for the OnomiumROM boot sequence.</p>
+        <a class="link" href="https://github.com/monoyuh/onomium-bootanimation" target="_blank" rel="noopener">repo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="kicker">about</div>
+    <p>i take things apart and rebuild them. right now that mostly means android: device trees, kernels, and a ROM that doesn't waste your RAM on bloat. also a firefox fork and a baby linux distro on the side.</p>
+    <p>the whole Onomium ecosystem lives across 40+ repos — device &amp; vendor trees, kernel, build tooling, patches, docs and release bits.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <span>© <span id="y">2026</span> mono <span class="dot">·</span> built in estonia</span>
+    <span>
+      <a href="https://github.com/monoyuh" target="_blank" rel="noopener">github</a> <span class="dot">·</span>
+      <a href="https://github.com/monoyuh/OnomiumROM" target="_blank" rel="noopener">onomiumrom</a>
+    </span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
