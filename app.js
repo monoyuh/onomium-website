@@ -52,8 +52,7 @@
     walls = [
       Bodies.rectangle(w / 2, h + 50, w + 400, 100, wallOpt()),   // floor
       Bodies.rectangle(-40, h / 2, 80, h * 4, wallOpt()),         // left
-      Bodies.rectangle(w + 40, h / 2, 80, h * 4, wallOpt()),      // right
-      Bodies.rectangle(w / 2, -320, w + 400, 80, wallOpt())       // high ceiling
+      Bodies.rectangle(w + 40, h / 2, 80, h * 4, wallOpt())       // right
     ];
     Composite.add(world, walls);
   }
