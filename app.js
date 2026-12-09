@@ -65,7 +65,7 @@
       chamfer: { radius: Math.min(16, sh * 0.28) },
       restitution: 0.32, friction: 0.55, frictionStatic: 0.7,
       frictionAir: 0.0065, density: 0.0012,
-      render: { sprite: { texture: 'blahaj.png', xScale: sw / TW, yScale: sh / TH } }
+      render: { sprite: { texture: 'blahaj.png', xScale: sw / TW, yScale: sh / TH, xOffset: 0.5, yOffset: 0.5 } }
     });
     Body.setAngle(b, rand(-0.6, 0.6));
     Body.setVelocity(b, { x: rand(-1.3, 1.3), y: rand(0, 2.2) });
@@ -80,7 +80,7 @@
     var d = r * 2;
     var b = Bodies.circle(x, y, r, {
       restitution: 0.92, friction: 0.015, frictionAir: 0.0015, density: 0.001,
-      render: { sprite: { texture: 'blahaj.png', xScale: d / TW, yScale: r / TH } }
+      render: { sprite: { texture: 'blahaj.png', xScale: d / TW, yScale: r / TH, xOffset: 0.5, yOffset: 0.5 } }
     });
     Body.setVelocity(b, { x: rand(-4, 4), y: rand(-2, 3) });
     Body.setAngularVelocity(b, rand(-0.25, 0.25));
