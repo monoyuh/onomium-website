@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — this page swam away</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#000;--fg:#e8eef2;--mut:#8b98a5;--line:#1b2530;--acc:#5bcefa}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);
+    font:16px/1.6 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:32px}
+  .px{font-family:"Press Start 2P",monospace}
+  h1{font-size:clamp(60px,18vw,140px);margin:0;letter-spacing:2px;color:var(--acc)}
+  p{color:var(--mut);margin:0;max-width:420px}
+  img.shark{width:min(220px,50vw);height:auto;animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+  a.home{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 18px;border:1px solid var(--line);
+    border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;font-size:14px;transition:.15s}
+  a.home:hover{border-color:var(--acc);color:var(--acc)}
+  .tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--mut)}
+</style>
+</head>
+<body>
+  <span class="tag px">mono</span>
+  <img class="shark" src="blahaj.png" alt="a lost blahaj">
+  <h1 class="px">404</h1>
+  <p>this page swam away. the shark ate it.</p>
+  <a class="home" href="/">← back to the tank</a>
+</body>
+</html>
